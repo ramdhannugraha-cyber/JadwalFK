@@ -1,0 +1,619 @@
+/* ============================================
+   JADWAL PUBLIC PAGE STYLES
+   Clean Professional Design - Light Theme
+   ============================================ */
+
+/* ============ Page Layout ============ */
+.jadwal-page {
+  min-height: 100vh;
+  background: var(--color-background);
+}
+
+/* ============ Header (Legacy, handled by page.tsx) ============ */
+.jadwal-header {
+  display: none;
+}
+
+/* ============ Controls Bar ============ */
+.jadwal-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: #ffffff;
+  padding: 16px 24px;
+  border-radius: 8px;
+  border: 1px solid #c1c7d3;
+  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.04);
+  margin-bottom: 24px;
+}
+
+.controls-left {
+  flex: 1;
+  min-width: 280px;
+}
+
+.controls-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.jadwal-header h1 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  -webkit-text-fill-color: unset;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #475569;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  transition: all 150ms ease;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.back-link:hover {
+  color: #1e293b;
+  border-color: #94a3b8;
+  background: #f8fafc;
+}
+
+/* ============ Client Container ============ */
+.jadwal-client {
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+/* ============ Controls Bar ============ */
+.jadwal-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.controls-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.controls-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* ============ Day Tabs ============ */
+.day-tabs {
+  display: flex;
+  gap: 16px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid #e2e8f0;
+  border-radius: 0;
+  overflow-x: auto;
+  box-shadow: none;
+  width: 100%;
+}
+
+.dark .day-tabs {
+  background: transparent;
+  border-bottom-color: var(--border);
+}
+
+.day-tab {
+  position: relative;
+  padding: 12px 4px;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 0;
+  transition: all 150ms ease;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px; /* Overlap parent border */
+}
+
+.day-tab:hover {
+  color: #1e293b;
+  background: transparent;
+}
+
+.dark .day-tab:hover {
+  color: var(--text-primary);
+  background: transparent;
+}
+
+.day-tab.active {
+  color: #2563eb;
+  background: transparent;
+  border-bottom-color: #2563eb;
+  box-shadow: none;
+}
+
+.day-tab-label {
+  position: relative;
+  z-index: 1;
+}
+
+/* ============ Search ============ */
+.search-wrapper {
+  position: relative;
+  min-width: 240px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  padding: 9px 12px 9px 36px;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 0.82rem;
+  font-weight: 500;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  outline: none;
+  transition: all 150ms ease;
+}
+
+.dark .search-input {
+  background: var(--bg-surface);
+  border-color: var(--border);
+}
+
+.search-input::placeholder {
+  color: #94a3b8;
+}
+
+.search-input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37,99,235,0.1);
+}
+
+/* ============ Filter ============ */
+.filter-wrapper {
+  position: relative;
+  min-width: 160px;
+}
+
+.filter-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.filter-chevron {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+  pointer-events: none;
+}
+
+.filter-select {
+  width: 100%;
+  padding: 9px 32px 9px 36px;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  outline: none;
+  appearance: none;
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+
+.dark .filter-select {
+  background: var(--bg-surface);
+  border-color: var(--border);
+}
+
+.filter-select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37,99,235,0.1);
+}
+
+/* ============ Schedule Count ============ */
+.schedule-count {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  color: #1e40af;
+  margin-bottom: 16px;
+  box-shadow: none;
+  font-weight: 500;
+}
+
+.dark .schedule-count {
+  background: var(--bg-card);
+  border-color: var(--border);
+}
+
+.schedule-count strong {
+  color: #2563eb;
+  font-weight: 700;
+}
+
+/* ============ Timetable Grid ============ */
+.timetable-container {
+  overflow-x: auto;
+  border-radius: 8px;
+  border: 1px solid #c1c7d3;
+  background: #ffffff;
+  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+.dark .timetable-container {
+  background: var(--color-surface);
+  border-color: #c1c7d3;
+}
+
+.timetable-grid {
+  display: grid;
+  min-width: max-content;
+}
+
+/* Corner Cell */
+.grid-corner {
+  position: sticky;
+  left: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 10px 4px;
+  background: #eff4ff;
+  border-bottom: 1px solid #c1c7d3;
+  border-right: 1px solid #c1c7d3;
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: #005396;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Room Header */
+.room-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 12px 4px;
+  background: #eff4ff;
+  border-bottom: 1px solid #c1c7d3;
+  border-right: 1px solid #c1c7d3;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #121c2a;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.room-header:last-child {
+  border-right: none;
+}
+
+/* Time Cell */
+.time-cell {
+  position: sticky;
+  left: 0;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  background: #ffffff;
+  border-bottom: 1px solid #eff4ff;
+  border-right: 1px solid #c1c7d3;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #005396;
+  font-variant-numeric: tabular-nums;
+  min-height: 48px;
+}
+
+.dark .time-cell {
+  background: var(--bg-secondary);
+  border-color: var(--border-light);
+  border-right-color: var(--border);
+}
+
+/* Grid Cell */
+.grid-cell {
+  position: relative;
+  min-height: 48px;
+  padding: 2px;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  border-right: 1px solid #e2e8f0;
+  transition: background 150ms ease;
+}
+
+.dark .grid-cell {
+  background: var(--bg-card);
+  border-color: var(--border-light);
+}
+
+.grid-cell:hover {
+  background: #f8fafc;
+}
+
+.dark .grid-cell:hover {
+  background: rgba(59, 130, 246, 0.04);
+}
+
+/* ============ Schedule Card (Public) ============ */
+.schedule-card-public {
+  padding: 3px 5px;
+  border-radius: 4px;
+  font-size: 0.58rem;
+  line-height: 1.25;
+  overflow: hidden;
+  cursor: default;
+  transition: all 150ms ease;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.schedule-card-public:hover {
+  filter: brightness(0.96);
+  transform: scale(1.02);
+  z-index: 10 !important;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.card-course-code {
+  font-weight: 800;
+  color: #1e293b;
+  font-size: 0.62rem;
+  letter-spacing: 0.2px;
+}
+
+.card-class-group {
+  font-weight: 700;
+  color: var(--semester-color, #2563eb);
+  font-size: 0.55rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.card-time {
+  font-size: 0.5rem;
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+}
+
+.card-lecturer {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.5rem;
+  color: #475569;
+}
+
+/* ============ Empty State ============ */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 60px 20px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ============ Mobile View ============ */
+.desktop-only {
+  display: block;
+}
+
+.mobile-only {
+  display: none;
+}
+
+.mobile-schedule-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mobile-schedule-card {
+  padding: 14px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  transition: all 200ms ease;
+}
+
+.dark .mobile-schedule-card {
+  background: var(--bg-card);
+}
+
+.mobile-schedule-card:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.mobile-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.mobile-card-course {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mobile-course-code {
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+.mobile-class-group {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--semester-color, #2563eb);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(37,99,235,0.08);
+}
+
+.mobile-card-time {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.mobile-card-name {
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  font-weight: 500;
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.mobile-card-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.mobile-detail {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.mobile-detail svg {
+  flex-shrink: 0;
+  opacity: 0.5;
+}
+
+.mobile-card-semester {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--semester-color, #2563eb);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ============ Responsive ============ */
+@media (max-width: 1024px) {
+  .jadwal-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .controls-right {
+    flex-direction: column;
+  }
+
+  .search-wrapper,
+  .filter-wrapper {
+    min-width: unset;
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .jadwal-page {
+    padding: 0 16px 40px;
+  }
+
+  .jadwal-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px 0 16px;
+  }
+
+  .jadwal-header h1 {
+    font-size: 1.1rem;
+  }
+
+  .day-tabs {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .day-tab {
+    padding: 7px 14px;
+    font-size: 0.78rem;
+  }
+
+  .desktop-only {
+    display: none;
+  }
+
+  .mobile-only {
+    display: block;
+  }
+}
+
+@media (max-width: 480px) {
+  .day-tabs {
+    gap: 2px;
+    padding: 3px;
+  }
+
+  .day-tab {
+    padding: 7px 10px;
+    font-size: 0.72rem;
+  }
+}

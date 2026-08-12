@@ -1,0 +1,92 @@
+@import 'tailwindcss';
+
+/* ========================================================
+   SMART SCHEDULING FK UPI - Design System (Google Stitch)
+   ======================================================== */
+
+@theme {
+  /* Google Stitch Color Palette */
+  --color-primary: #005396;
+  --color-primary-container: #0f6cbd;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #e3ecff;
+  --color-primary-fixed: #d3e3ff;
+  --color-primary-fixed-dim: #a3c9ff;
+
+  --color-secondary: #0b5eaf;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #6ba7fd;
+  --color-on-secondary-container: #003b74;
+  --color-secondary-fixed: #d5e3ff;
+  --color-secondary-fixed-dim: #a7c8ff;
+
+  --color-tertiary: #005f40;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #007a53;
+  --color-on-tertiary-container: #a3ffd0;
+  --color-tertiary-fixed: #81f9c1;
+  --color-tertiary-fixed-dim: #63dca6;
+
+  --color-background: #f8f9ff;
+  --color-on-background: #121c2a;
+
+  --color-surface: #f8f9ff;
+  --color-on-surface: #121c2a;
+  --color-surface-dim: #d0dbed;
+  --color-surface-bright: #f8f9ff;
+  --color-surface-tint: #0060ab;
+
+  /* Material Container Hierarchy */
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #eff4ff;
+  --color-surface-container: #e6eeff;
+  --color-surface-container-high: #dee9fc;
+  --color-surface-container-highest: #d9e3f6;
+
+  --color-outline: #717783;
+  --color-outline-variant: #c1c7d3;
+  --color-on-surface-variant: #414751;
+
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+
+  /* Typography Fonts */
+  --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-plus-jakarta: 'Plus Jakarta Sans', sans-serif;
+  --font-inter: 'Inter', sans-serif;
+}
+
+/* ============ Base Reset & Overrides ============ */
+body {
+  background-color: var(--color-background);
+  color: var(--color-on-surface);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface-container-low);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-outline-variant);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-outline);
+}
+
+/* Custom input reset */
+input, select, textarea {
+  font-family: var(--font-sans);
+}

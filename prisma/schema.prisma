@@ -1,0 +1,129 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============ AUTH ============
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         String   @default("ADMIN") // Role: ADMIN | SUPER_ADMIN
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+// ============ MASTER DATA ============
+
+model Room {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  type      String   // RoomType: RUANG_KULIAH | LABORATORIUM
+  floor     String
+  building  String
+  capacity  Int?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  scheduleRooms ScheduleRoom[]
+}
+
+model Lecturer {
+  id        String   @id @default(cuid())
+  code      String   @unique
+  fullName  String
+  homebase  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  scheduleLecturers ScheduleLecturer[]
+}
+
+model Course {
+  id        String         @id @default(cuid())
+  code      String         @unique
+  name      String
+  sks       Int
+  semester  Int
+  category  String         // CourseCategory: PKKA21 | PKL | PKPS | PJK
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+
+  schedules Schedule[]
+}
+
+// ============ SCHEDULING ============
+
+model Semester {
+  id          String       @id @default(cuid())
+  name        String       @unique
+  year        String
+  type        String       // SemesterType: GANJIL | GENAP
+  isActive    Boolean      @default(false)
+  isPublished Boolean      @default(false)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  schedules Schedule[]
+}
+
+model Schedule {
+  id         String    @id @default(cuid())
+  day        String    // DayOfWeek: SENIN | SELASA | RABU | KAMIS | JUMAT
+  startTime  String
+  endTime    String
+  classGroup String
+  courseId    String
+  semesterId String
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  course   Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  semester Semester @relation(fields: [semesterId], references: [id], onDelete: Cascade)
+
+  scheduleRooms     ScheduleRoom[]
+  scheduleLecturers ScheduleLecturer[]
+
+  @@index([day, startTime, endTime])
+  @@index([semesterId])
+  @@index([courseId])
+}
+
+model ScheduleRoom {
+  id         String @id @default(cuid())
+  scheduleId String
+  roomId     String
+
+  schedule Schedule @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
+  room     Room     @relation(fields: [roomId], references: [id], onDelete: Cascade)
+
+  @@unique([scheduleId, roomId])
+}
+
+model ScheduleLecturer {
+  id         String @id @default(cuid())
+  scheduleId String
+  lecturerId String
+
+  schedule Schedule @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
+  lecturer Lecturer @relation(fields: [lecturerId], references: [id], onDelete: Cascade)
+
+  @@unique([scheduleId, lecturerId])
+}
+
+// ============ BLOCK WHITELIST ============
+
+model BlockWhitelist {
+  id          String  @id @default(cuid())
+  courseCode1 String
+  courseCode2 String
+  description String?
+
+  @@unique([courseCode1, courseCode2])
+}
